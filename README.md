@@ -1,5 +1,7 @@
 # Finder Quick Actions — Claude Code & VS Code
 
+> Right-click any folder in Finder and open it straight in Claude Code or VS Code. **macOS only.**
+
 Two macOS Quick Actions (Finder services) that open a folder from the right-click
 menu in **Claude Code** (desktop app) or **VS Code**.
 
@@ -30,6 +32,8 @@ or log out and back in once so Finder reloads the services list.
 - **Open in VS Code**: **VS Code** installed under bundle id `com.microsoft.VSCode`
   (the standard download). We intentionally use `open -b` instead of the `code` CLI,
   so it works even if you haven't run "Shell Command: Install 'code' command in PATH".
+  If VS Code isn't installed, the action does nothing (the underlying `open -b` fails
+  silently).
 - No other dependencies.
 
 ## Not signed
@@ -44,8 +48,8 @@ You can also open a workflow in **Automator** to, for example:
 
 - pass a fixed starting prompt to Claude: `claude://code/new?folder=<path>&q=<prompt>`;
 - open the folder in **Cowork** instead of Code: `claude://cowork/new?folder=<path>`;
-- use a different editor (change the bundle id in `open -b`, e.g. Cursor:
-  `com.todesktop.230313mzl4w4u92`).
+- use a different editor (change the bundle id in `open -b`; find an app's id with
+  `osascript -e 'id of app "AppName"'`).
 
 ## Background — the Claude deep link
 
@@ -58,6 +62,14 @@ URL scheme. The `claude://code/new` route accepts these query parameters:
 
 The path must be URL-encoded (spaces → `%20`, etc.). The **Open Claude Code Here** action
 does that encoding with a small `perl` one-liner (perl ships with macOS by default).
+
+## Disclaimer
+
+This is an independent, unofficial utility. It is not affiliated with, endorsed by,
+or supported by Anthropic or Microsoft. "Claude", "Anthropic", "Visual Studio Code",
+"VS Code", and "Microsoft" are trademarks of their respective owners. The `claude://`
+deep link it relies on is undocumented and may change or stop working in a future
+release of the Claude desktop app.
 
 ## License
 

@@ -1,60 +1,64 @@
 # Finder Quick Actions — Claude Code & VS Code
 
-Twee macOS Quick Actions (Finder-diensten) om vanuit het rechtsklikmenu een map te
-openen in **Claude Code** (desktop-app) of **VS Code**.
+Two macOS Quick Actions (Finder services) that open a folder from the right-click
+menu in **Claude Code** (desktop app) or **VS Code**.
 
-| Quick Action | Wat het doet | Onder de motorkap |
+| Quick Action | What it does | Under the hood |
 |---|---|---|
-| **Open Claude Code Here** | Start een nieuwe Claude Code-sessie in de Claude desktop-app met de gekozen map als working directory | `open "claude://code/new?folder=<pad>"` |
-| **Open in VS Code** | Opent de gekozen map in VS Code | `open -b com.microsoft.VSCode "<pad>"` |
+| **Open Claude Code Here** | Starts a new Claude Code session in the Claude desktop app with the selected folder as the working directory | `open "claude://code/new?folder=<path>"` |
+| **Open in VS Code** | Opens the selected folder in VS Code | `open -b com.microsoft.VSCode "<path>"` |
 
-## Installatie
+## Installation
 
-1. Dubbelklik op `Open Claude Code Here.workflow` → klik **Install**.
-2. Dubbelklik op `Open in VS Code.workflow` → klik **Install**.
+1. Double-click `Open Claude Code Here.workflow` → click **Install**.
+2. Double-click `Open in VS Code.workflow` → click **Install**.
 
-   (Alternatief, handmatig: kopieer beide `.workflow`-mappen naar `~/Library/Services/`.)
+   (Alternatively, manually: copy both `.workflow` folders into `~/Library/Services/`.)
 
-3. Rechtsklik op een map in Finder → **Quick Actions** → kies de actie.
+3. Right-click a folder in Finder → **Quick Actions** → pick the action.
 
-Verschijnt een actie niet meteen in het menu? Zet 'm aan via
-**Systeeminstellingen → Toetsenbord → Toetscombinaties → Diensten → Bestanden en mappen**,
-of log één keer uit en weer in zodat Finder de dienstenlijst herleest.
+If an action does not show up in the menu right away, enable it under
+**System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders**,
+or log out and back in once so Finder reloads the services list.
 
-## Voorwaarden
+## Requirements
 
-- **macOS** (de acties zijn beperkt tot Finder, gericht op mappen).
-- **Open Claude Code Here**: de **Claude desktop-app** moet geïnstalleerd zijn — die
-  levert het `claude://` URL-scheme. De eerste keer dat je een (nog niet vertrouwde) map
-  opent toont de app een trust-bevestiging; dat is verwacht veiligheidsgedrag.
-- **Open in VS Code**: **VS Code** geïnstalleerd onder bundle-id `com.microsoft.VSCode`
-  (de standaard download). We gebruiken bewust `open -b` in plaats van de `code`-CLI,
-  zodat het werkt zonder dat je "Shell Command: Install 'code' command in PATH" hebt gedaan.
-- Geen verdere afhankelijkheden.
+- **macOS** (the actions are scoped to Finder and target folders).
+- **Open Claude Code Here**: the **Claude desktop app** must be installed — it provides
+  the `claude://` URL scheme. The first time you open a folder that isn't yet trusted,
+  the app shows a trust confirmation; that is expected security behavior.
+- **Open in VS Code**: **VS Code** installed under bundle id `com.microsoft.VSCode`
+  (the standard download). We intentionally use `open -b` instead of the `code` CLI,
+  so it works even if you haven't run "Shell Command: Install 'code' command in PATH".
+- No other dependencies.
 
-## Niet ondertekend
+## Not signed
 
-De workflows zijn niet code-signed. Bij een Gatekeeper-melding kun je gewoon op
-**Install** / **Open** klikken (eventueel rechtsklik → Openen). Prima voor intern delen.
+The workflows are not code-signed. On a Gatekeeper prompt you can just click
+**Install** / **Open** (or right-click → Open). Fine for internal sharing.
 
-## Aanpassen
+## Customizing
 
-De logica zit in `Contents/document.wflow` van elke `.workflow` (de `COMMAND_STRING`).
-Je kunt een workflow ook in **Automator** openen om bijvoorbeeld:
+The logic lives in each `.workflow`'s `Contents/document.wflow` (the `COMMAND_STRING`).
+You can also open a workflow in **Automator** to, for example:
 
-- een vaste start-prompt mee te geven aan Claude: `claude://code/new?folder=<pad>&q=<prompt>`;
-- de map in **Cowork** te openen i.p.v. Code: `claude://cowork/new?folder=<pad>`;
-- een andere editor te gebruiken (pas de bundle-id in `open -b` aan, bv. Cursor:
+- pass a fixed starting prompt to Claude: `claude://code/new?folder=<path>&q=<prompt>`;
+- open the folder in **Cowork** instead of Code: `claude://cowork/new?folder=<path>`;
+- use a different editor (change the bundle id in `open -b`, e.g. Cursor:
   `com.todesktop.230313mzl4w4u92`).
 
-## Achtergrond — de Claude deep link
+## Background — the Claude deep link
 
-De Claude desktop-app (`com.anthropic.claudefordesktop`) registreert het URL-scheme
-`claude://`. De route `claude://code/new` accepteert deze query-parameters:
+The Claude desktop app (`com.anthropic.claudefordesktop`) registers the `claude://`
+URL scheme. The `claude://code/new` route accepts these query parameters:
 
-- `folder=<absoluut pad>` — working directory voor de nieuwe Code-sessie (mag herhaald worden);
-- `file=<absoluut pad>` — bestand toevoegen aan de sessie;
-- `q=` of `prompt=` — initiële prompt.
+- `folder=<absolute path>` — working directory for the new Code session (may be repeated);
+- `file=<absolute path>` — add a file to the session;
+- `q=` or `prompt=` — initial prompt.
 
-Het pad moet URL-encoded zijn (spaties → `%20`, enz.). De **Open Claude Code Here**-actie
-doet die encoding met een kleine `perl`-one-liner (perl zit standaard in macOS).
+The path must be URL-encoded (spaces → `%20`, etc.). The **Open Claude Code Here** action
+does that encoding with a small `perl` one-liner (perl ships with macOS by default).
+
+## License
+
+[MIT](LICENSE) © 2026 Rutger Meekers
